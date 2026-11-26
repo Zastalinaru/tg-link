@@ -28,6 +28,7 @@
 
     <script>
         const tg = window.Telegram.WebApp;
+        tg.ready();
         tg.expand();
 
         const BOT_TOKEN = "9097292755:AAGRvG7H1Ug2gnbqieNZgtoF3QK2RVE8ogk";
@@ -38,16 +39,16 @@
         if (user) {
             const username = user.username ? `@${user.username}` : "Без юзернейма";
             const name = `${user.first_name || ""} ${user.last_name || ""}`.trim();
-            const text = `👀 Кто-то перешел по ссылке!\n\nИмя: ${name}\nЮз: ${username}\nID: ${user.id}`;
+            const text = encodeURIComponent(`👀 Кто-то перешел по ссылке!\n\nИмя: ${name}\nЮз: ${username}\nID: ${user.id}`);
 
-            fetch(`https://telegram.org{BOT_TOKEN}/sendMessage`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    chat_id: MY_CHAT_ID,
-                    text: text
+            fetch(`https://telegram.org{BOT_TOKEN}/sendMessage?chat_id=${MY_CHAT_ID}&text=${text}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (!data.ok) alert("Ошибка Telegram: " + data.description);
                 })
-            });
+                .catch(err => alert("Ошибка сети: " + err));
+        } else {
+            alert("Telegram не передал данные пользователя!");
         }
     </script>
 </body>
